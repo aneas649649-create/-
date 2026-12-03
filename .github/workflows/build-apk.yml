@@ -2,6 +2,8 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,7 +20,9 @@ jobs:
         run: keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - name: Build APK
         run: gradle assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CinemaPlus-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk CinemaPlus.apk
+          gh release create "v1.0.${{ github.run_number }}" CinemaPlus.apk --title "CinemaPlus v1.0.${{ github.run_number }}" --notes "Direct APK"
