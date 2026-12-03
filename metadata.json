@@ -1,0 +1,6 @@
+{
+  "name": "سينما بلس",
+  "description": "تطبيق راقٍ لمشاهدة المسلسلات والأنمي حسب المواسم والحلقات مع تصنيفات وبحث وإدارة حصرية للمشرف.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
